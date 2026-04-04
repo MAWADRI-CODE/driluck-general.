@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driluck General | Supply & Services Uganda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { 
+            font-family: "Book Antiqua", Palatino, serif; 
+            font-size: 12px; 
+            line-height: 1.6;
+            color: #1a202c;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .brand-font { font-family: "Book Antiqua", Palatino, serif; font-weight: bold; }
+        .bg-driluck { background-color: #0f172a; }
+        
+        /* Modal Overlay Fix */
+        #modalOverlay {
+            display: none; 
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-card {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            position: relative;
+            z-index: 10001;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .clickable { cursor: pointer !important; pointer-events: auto !important; }
+        
+        .whatsapp-float {
+            position: fixed; bottom: 20px; right: 20px; background-color: #25d366;
+            color: white; padding: 12px 20px; border-radius: 50px; font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4); z-index: 1000; text-decoration: none;
+            display: flex; align-items: center; gap: 8px; font-size: 12px;
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <nav class="sticky top-0 bg-white shadow-sm z-50 px-5 py-3 border-b flex justify-between items-center">
+        <div class="brand-font text-lg uppercase tracking-tight">
+            DRILUCK<span class="text-blue-800 text-xl font-black">GENERAL</span>
+        </div>
+        <a href="tel:+256787638697" class="bg-blue-800 text-white px-4 py-2 rounded-md font-bold text-[10px] uppercase tracking-widest clickable">Call Desk</a>
+    </nav>
+
+    <header class="bg-driluck text-white py-16 px-6 text-center md:text-left">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-3xl md:text-5xl mb-4 leading-tight">Professional Solutions in <br>General Supplies</h1>
+            <p class="text-gray-400 mb-8 max-w-2xl text-[14px]">
+                Reliable procurement and service delivery for Government, NGOs, and the Private Sector across Uganda.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                <a href="https://wa.me/256787638697" class="bg-blue-700 text-white px-8 py-4 rounded-sm font-bold uppercase text-[11px] text-center shadow-lg clickable">WhatsApp Order</a>
+                <a href="mailto:driluckgeneralinvestment@gmail.com?subject=General Inquiry" class="border border-gray-500 text-white px-8 py-4 rounded-sm font-bold uppercase text-[11px] text-center clickable">Email RFQ</a>
+                <a href="tel:+256787638697" class="bg-white text-black px-8 py-4 rounded-sm font-bold uppercase text-[11px] text-center clickable">Direct Call</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="py-16 px-5 max-w-7xl mx-auto">
+        <h2 class="text-xl mb-10 border-l-4 border-blue-800 pl-3 uppercase">Our Specialized Services</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="border rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition clickable" onclick="openModal('supplies')">
+                <img src="supplies.png" alt="Supplies" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="uppercase text-[13px] mb-2 text-blue-900">General Supplies</h3>
+                    <p class="text-gray-500 text-[11px] mb-4">Office stationery, executive furniture, and kitchen essentials.</p>
+                    <span class="text-blue-700 font-bold uppercase text-[10px] underline tracking-widest">View Details →</span>
+                </div>
+            </div>
+
+            <div class="border rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition clickable" onclick="openModal('logistics')">
+                <img src="logistics_hub.png" alt="Logistics" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="uppercase text-[13px] mb-2 text-blue-900">Logistics & Equipment</h3>
+                    <p class="text-gray-500 text-[11px] mb-4">Pride series trunks and regional distribution equipment.</p>
+                    <span class="text-blue-700 font-bold uppercase text-[10px] underline tracking-widest">View Details →</span>
+                </div>
+            </div>
+
+            <div class="border rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition clickable" onclick="openModal('cleaning')">
+                <img src="cleaning.png" alt="Cleaning" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="uppercase text-[13px] mb-2 text-blue-900">Cleaning Services</h3>
+                    <p class="text-gray-500 text-[11px] mb-4">Post-construction and office janitorial care.</p>
+                    <span class="text-blue-700 font-bold uppercase text-[10px] underline tracking-widest">View Details →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modalOverlay" onclick="closeModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="p-8">
+                <div class="flex justify-between items-start mb-6 border-b pb-4">
+                    <h2 id="modalTitle" class="text-2xl text-blue-900 font-black uppercase"></h2>
+                    <button onclick="closeModal()" class="text-gray-300 hover:text-black text-4xl leading-none clickable">&times;</button>
+                </div>
+                <div id="modalBody" class="text-gray-700 mb-8 text-[12px] space-y-2"></div>
+                <p class="text-[10px] uppercase font-bold text-gray-400 mb-3 tracking-widest">Immediate Inquiry:</p>
+                <div class="space-y-3 relative">
+                    <a id="btnWhatsApp" href="#" target="_blank" class="block w-full bg-[#25d366] text-white text-center py-4 rounded-xl font-bold uppercase text-[11px] shadow-sm clickable">WhatsApp Message</a>
+                    <a id="btnEmail" href="#" class="block w-full bg-blue-800 text-white text-center py-4 rounded-xl font-bold uppercase text-[11px] shadow-sm clickable">Send Email Inquiry</a>
+                    <a href="tel:+256787638697" class="block w-full border-2 border-gray-100 text-gray-800 text-center py-4 rounded-xl font-bold uppercase text-[11px] clickable">Call our Desk</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="py-20 px-5 bg-gray-50 border-y">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="text-left">
+                    <h2 class="text-3xl font-bold text-blue-900 uppercase mb-6 border-l-8 border-blue-800 pl-4">Our Vision</h2>
+                    <p class="text-gray-700 mb-6 text-[13px]">
+                        At <b>Driluck General Investment (U) Limited</b>, our vision is to redefine the supply chain in Uganda through absolute transparency and efficiency. We are passionate about bridging the gap between quality manufacturers and the institutions that drive our nation forward.
+                    </p>
+                    <h3 class="text-lg font-bold text-blue-800 uppercase mb-2">Director's Lead</h3>
+                    <p class="text-gray-600 mb-6 text-[12px]">
+                        Under the leadership of <b>Micheal Mawadri</b>, Driluck integrates professional accounting standards with robust logistics. Micheal’s focus on ethical procurement and technical precision ensures that every client receives world-class service.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border-t-4 border-blue-800">
+                            <p class="font-bold text-blue-900 uppercase text-[10px]">Integrity</p>
+                            <p class="text-[9px] text-gray-500 uppercase">Ethical Procurement</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border-t-4 border-blue-800">
+                            <p class="font-bold text-blue-900 uppercase text-[10px]">Reliability</p>
+                            <p class="text-[9px] text-gray-500 uppercase">On-time Delivery</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center relative">
+                    <div class="relative">
+                        <img src="director.png" alt="Micheal Mawadri" class="rounded-2xl shadow-2xl w-full max-w-sm h-auto border-[12px] border-white">
+                        <div class="absolute -bottom-6 -right-4 bg-blue-900 text-white p-5 rounded-2xl shadow-xl">
+                            <p class="text-[10px] font-bold uppercase tracking-widest opacity-70">Director</p>
+                            <p class="text-xl font-black leading-tight">Micheal Mawadri</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white py-12 px-5 border-t text-center">
+        <p class="uppercase text-[12px] font-bold tracking-widest text-blue-900">DRILUCK GENERAL INVESTMENT (U) LTD</p>
+        <p class="text-gray-500 mt-2 text-[11px]">driluckgeneralinvestment@gmail.com | +256 787 638 697</p>
+        <div class="mt-8 flex justify-center gap-4 text-gray-300 uppercase text-[9px] tracking-widest">
+            <span>TIN: Registered</span><span>•</span><span>VAT: Registered</span><span>•</span><span>EFRIS: Integrated</span>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/256787638697" class="whatsapp-float clickable" target="_blank"><span>WhatsApp Order</span></a>
+
+    <script>
+        const serviceData = {
+            supplies: {
+                title: "General Supplies",
+                email: "Inquiry: General Supplies Request",
+                body: `<ul class="space-y-1"><li>• Office Stationery</li><li>• Executive Furniture</li><li>• Kitchen Essentials</li><li>• IT Hardware</li></ul>`
+            },
+            logistics: {
+                title: "Logistics & Equipment",
+                email: "Inquiry: Pride Trunks & Logistics Support",
+                body: `<ul class="space-y-1"><li>• Pride Trunks (Heavy Duty)</li><li>• Industrial Packaging</li><li>• Water Storage Solutions</li><li>• Regional Distribution</li></ul>`
+            },
+            cleaning: {
+                title: "Cleaning Services",
+                email: "Inquiry: Cleaning & Janitorial Quote",
+                body: `<ul class="space-y-1"><li>• Post-Construction Deep Cleaning</li><li>• Corporate Janitorial</li><li>• Industrial Warehouse Care</li><li>• Sanitization Services</li></ul>`
+            }
+        };
+
+        function openModal(key) {
+            const overlay = document.getElementById('modalOverlay');
+            const data = serviceData[key];
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalBody').innerHTML = data.body;
+            document.getElementById('btnWhatsApp').setAttribute('href', "https://wa.me/256787638697?text=I am inquiring about: " + encodeURIComponent(data.title));
+            document.getElementById('btnEmail').setAttribute('href', "mailto:driluckgeneralinvestment@gmail.com?subject=" + encodeURIComponent(data.email));
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
